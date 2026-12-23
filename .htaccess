@@ -1,0 +1,53 @@
+# LTJ Construction – Apache rules (Universal Root & Subdirectory Compatible)
+Options -Indexes
+DirectoryIndex index.html index.php
+
+# Block hidden files (.env, .git) and internal folders/files
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 /\.git
+<FilesMatch "\.(sql|md|log|ini)$">
+  Require all denied
+</FilesMatch>
+
+ErrorDocument 404 404.html
+
+# ---- Clean URLs ------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Admin mapping – route directly to prevent Windows Apache physical path leaks
+  RewriteRule ^admin/?$ admin/index.php [L]
+  RewriteRule ^admin/login(\.php)?$ admin/index.php [L]
+  RewriteRule ^admin-login/?$ admin/index.php [L]
+
+  # Pass through real physical files and directories (uploads, css, js, assets, etc.)
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Removed legacy page -> home
+  RewriteRule ^house-designs(\.html)?/?$ index.html [L]
+
+  # Clean URLs to files (internal rewrites, no external path leaks)
+  RewriteRule ^$ index.html [L]
+  RewriteRule ^home$ index.html [L]
+  RewriteRule ^about-us$ about.html [L]
+  RewriteRule ^services$ services.html [L]
+  RewriteRule ^projects$ projects.html [L]
+  RewriteRule ^cost-calculator$ cost-calculator.html [L]
+  RewriteRule ^contact$ contact.html [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\.(css|js|svg|jpg|jpeg|png|webp|woff2)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/xml
+</IfModule>

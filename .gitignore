@@ -1,0 +1,4 @@
+.env
+uploads/projects/*
+!uploads/projects/.gitkeep
+uploads/content/*
