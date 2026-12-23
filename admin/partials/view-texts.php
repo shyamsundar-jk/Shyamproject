@@ -1,11 +1,11 @@
 <?php
 defined('LTJ_ROOT') || exit;
 $overrides = setting_get('i18n') ?? ['en' => [], 'ta' => []];
-$groups = ['nav' => 'Menu', 'btn' => 'Buttons', 'hero' => 'Home – hero', 'intro' => 'Home – introduction', 'services' => 'Home – services',
-  'why' => 'Why choose us', 'projects' => 'Home – projects', 'process' => 'Process', 'quality' => 'Quality', 'testi' => 'Testimonials', 'faq' => 'FAQ',
+$groups = ['nav' => 'Menu', 'btn' => 'Buttons', 'hero' => 'Home – hero', 'intro' => 'Home – introduction',
+  'why' => 'Why choose us', 'projects' => 'Home – projects', 'process' => 'Process', 'calc' => 'Cost estimator',
   'cta' => 'Call to action', 'contact' => 'Contact', 'form' => 'Enquiry form', 'val' => 'Form validation', 'footer' => 'Footer',
   'about' => 'About page', 'svc' => 'Services page', 'proj' => 'Projects page', 'filter' => 'Project filters', 'status' => 'Project status',
-  'calc' => 'Cost calculator', 'ct' => 'Contact page'];
+  'est' => 'Home – estimator', 'ct' => 'Contact page'];
 ?>
 <p class="lead">Edit any heading, paragraph or button on the website. Changed text is highlighted; clear a box to restore the original.
   Fill in the About page placeholders (company history, founder, experience) under <strong>About page</strong>.</p>

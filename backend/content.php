@@ -38,16 +38,6 @@ const CMS_COLLECTIONS = [
             ['desc', 'Short description', 'bi'],
         ],
     ],
-    'testimonials' => [
-        'label' => 'Testimonials', 'js' => 'LTJ_TESTIMONIALS', 'title' => 'name',
-        'note' => 'Publish only genuine reviews from real customers, with their permission.',
-        'fields' => [
-            ['name', 'Customer name', 'text', true],
-            ['place', 'Location', 'text'],
-            ['rating', 'Star rating given by the customer', 'select', false, ['5', '4', '3']],
-            ['text', 'Review', 'bi-textarea', true],
-        ],
-    ],
     'stats' => [
         'label' => 'Key Numbers', 'js' => 'LTJ_STATS', 'title' => 'label',
         'note' => 'Shown in the home hero and About section. Enter only verified figures (e.g. real years in business, real completed projects). The section stays hidden while this list is empty.',
@@ -55,15 +45,6 @@ const CMS_COLLECTIONS = [
             ['value', 'Number (digits only, e.g. 12)', 'text', true],
             ['suffix', 'After the number (e.g. + or %)', 'text'],
             ['label', 'Label (e.g. Years of experience)', 'bi', true],
-        ],
-    ],
-    'clients' => [
-        'label' => 'Clients & Partners', 'js' => 'LTJ_CLIENTS', 'title' => 'name',
-        'note' => 'Add only clients/partners who agreed to be listed. Shown as a scrolling logo strip on the home page; hidden while empty.',
-        'fields' => [
-            ['name', 'Name', 'text', true],
-            ['logo', 'Logo (transparent PNG/SVG works best)', 'image'],
-            ['url', 'Website (optional)', 'text'],
         ],
     ],
     'certifications' => [
@@ -75,30 +56,9 @@ const CMS_COLLECTIONS = [
             ['image', 'Badge image (optional)', 'image'],
         ],
     ],
-    'team' => [
-        'label' => 'Team', 'js' => 'LTJ_TEAM', 'title' => 'name',
-        'note' => 'Real team members only, with their permission. Hidden while empty.',
-        'fields' => [
-            ['name', 'Name', 'text', true],
-            ['role', 'Role', 'bi', true],
-            ['photo', 'Photo', 'image'],
-            ['bio', 'Short bio', 'bi-textarea'],
-        ],
-    ],
-    'posts' => [
-        'label' => 'News & Blog', 'js' => 'LTJ_POSTS', 'title' => 'title',
-        'note' => 'The latest 3 published posts appear on the home page. Hidden while empty.',
-        'fields' => [
-            ['title', 'Title', 'bi', true],
-            ['date', 'Date (YYYY-MM-DD)', 'text', true],
-            ['img', 'Cover image', 'image'],
-            ['excerpt', 'Summary', 'bi-textarea', true],
-            ['url', 'Read-more link (optional)', 'text'],
-        ],
-    ],
     'beforeafter' => [
         'label' => 'Before / After', 'js' => 'LTJ_BEFOREAFTER', 'title' => 'title',
-        'note' => 'Photo pairs of real LTJ work (renovations etc). Shown as a drag slider on the home page; hidden while empty.',
+        'note' => 'Photo pairs of real LTJ work (renovations etc). Shown as a drag slider on the Projects page; hidden while empty.',
         'fields' => [
             ['title', 'Caption', 'bi', true],
             ['before', 'Before photo', 'image', true],

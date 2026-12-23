@@ -83,3 +83,6 @@ CREATE TABLE IF NOT EXISTS ltj_subscribers (
   ip          VARCHAR(45) NOT NULL,
   created_at  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- v4: project completion year
+ALTER TABLE ltj_projects ADD COLUMN IF NOT EXISTS year SMALLINT UNSIGNED NULL;

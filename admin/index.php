@@ -14,7 +14,7 @@ header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: same-origin');
 
 $view = $_GET['view'] ?? 'dashboard';
-if (in_array($view, ['services', 'testimonials', 'process'], true)) {
+if (in_array($view, ['services', 'process'], true)) {
     $_GET['c'] = $view;
     $view = 'content';
 }
@@ -57,7 +57,7 @@ if (!admin_logged_in()) {
 const ENQUIRY_STAGES = ['new' => 'New', 'contacted' => 'Contacted', 'site_visit' => 'Site visit', 'quotation' => 'Quotation sent',
                         'won' => 'Won', 'lost' => 'Lost', 'closed' => 'Closed'];
 const SITE_PAGES = ['home' => 'Home', 'about' => 'About Us', 'services' => 'Services', 'projects' => 'Projects',
-                    'calculator' => 'Cost Calculator', 'contact' => 'Contact'];
+                    'contact' => 'Contact'];
 
 /* CSV export of enquiries (before any HTML output) */
 if (($_GET['export'] ?? '') === 'enquiries') {
@@ -186,11 +186,12 @@ try {
             $vals = [$f('name_en', 150), $f('name_ta'), $f('location_en', 120), $f('location_ta', 160), $f('type_en', 80), $f('type_ta', 120),
                      $cat, $status, $f('area', 40), max(1, min(99, (int)($_POST['floors'] ?? 1))), $f('desc_en', 3000), $f('desc_ta', 4000),
                      isset($_POST['published']) ? 1 : 0, (int)($_POST['sort_order'] ?? 0)];
+            $yr = (int)($_POST['year'] ?? 0); $vals[] = ($yr >= 1980 && $yr <= 2100) ? $yr : null;
             if ($id) {
-                $pdo->prepare('UPDATE ltj_projects SET name_en=?, name_ta=?, location_en=?, location_ta=?, type_en=?, type_ta=?, category=?, status=?, area=?, floors=?, desc_en=?, desc_ta=?, published=?, sort_order=? WHERE id=?')
+                $pdo->prepare('UPDATE ltj_projects SET name_en=?, name_ta=?, location_en=?, location_ta=?, type_en=?, type_ta=?, category=?, status=?, area=?, floors=?, desc_en=?, desc_ta=?, published=?, sort_order=?, year=? WHERE id=?')
                     ->execute([...$vals, $id]);
             } else {
-                $pdo->prepare('INSERT INTO ltj_projects (name_en, name_ta, location_en, location_ta, type_en, type_ta, category, status, area, floors, desc_en, desc_ta, published, sort_order) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+                $pdo->prepare('INSERT INTO ltj_projects (name_en, name_ta, location_en, location_ta, type_en, type_ta, category, status, area, floors, desc_en, desc_ta, published, sort_order, year) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
                     ->execute($vals);
                 $id = (int)$pdo->lastInsertId();
             }
@@ -271,6 +272,9 @@ $title = [
     'company' => 'Company Information',
     'account' => 'Account & Security',
     'subscribers' => 'Newsletter Subscribers',
+    'texts' => 'Website Text',
+    'media' => 'Media Library',
+    'seo' => 'SEO Settings',
     'content' => CMS_COLLECTIONS[$_GET['c'] ?? '']['label'] ?? 'Website Content',
     'item' => 'Edit ' . (CMS_COLLECTIONS[$_GET['c'] ?? '']['label'] ?? 'Item'),
 ][$view] ?? 'Dashboard';

@@ -11,7 +11,7 @@ $recent = $pdo->query('SELECT id, name, mobile, location, type, status, created_
 $contentCount = $pdo->query('SELECT collection, COUNT(*) FROM ltj_content GROUP BY collection')->fetchAll(PDO::FETCH_KEY_PAIR);
 $company = setting_get('company') ?? [];
 $texts = setting_get('i18n') ?? [];
-$stageColors = ['new' => '#C89B45', 'contacted' => '#24476D', 'site_visit' => '#5F86B3', 'quotation' => '#7B5CB8', 'won' => '#1F7A4D', 'lost' => '#B3261E', 'closed' => '#9AA3AD'];
+$stageColors = ['new' => '#3F72AF', 'contacted' => '#112D4E', 'site_visit' => '#5F86B3', 'quotation' => '#7B5CB8', 'won' => '#1F7A4D', 'lost' => '#B3261E', 'closed' => '#9AA3AD'];
 $hour = (int)date('G');
 $greet = $hour < 12 ? 'Good morning' : ($hour < 17 ? 'Good afternoon' : 'Good evening');
 
@@ -73,7 +73,7 @@ $done = count(array_filter($checks, fn($c) => $c[1]));
       <div class="quick">
         <a href="?view=project"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add Project</a>
         <a href="?view=item&c=services"><i class="fa-solid fa-helmet-safety" aria-hidden="true"></i> Add Service</a>
-        <a href="?view=item&c=testimonials"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i> Add Review</a>
+        <a href="?view=company"><i class="fa-solid fa-address-card" aria-hidden="true"></i> Company Info</a>
         <a href="?view=appearance"><i class="fa-solid fa-photo-film" aria-hidden="true"></i> Hero & Banners</a>
         <a href="?view=rates"><i class="fa-solid fa-calculator" aria-hidden="true"></i> Calculator Rates</a>
         <a href="index.php?export=enquiries"><i class="fa-solid fa-file-csv" aria-hidden="true"></i> Export CSV</a>

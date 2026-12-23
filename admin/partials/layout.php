@@ -5,23 +5,23 @@ $menu = [
   'Overview' => [
     'dashboard' => ['fa-gauge-high', 'Dashboard', 'index.php?view=dashboard'],
     'enquiries' => ['fa-inbox', 'Enquiries & Leads', 'index.php?view=enquiries'],
-  ],
-  'CMS Sections' => [
-    'projects' => ['fa-building', 'Projects Portfolio', 'index.php?view=projects'],
-    'services' => ['fa-helmet-safety', 'Services', 'index.php?view=services'],
-    'testimonials' => ['fa-comments', 'Testimonials & Reviews', 'index.php?view=testimonials'],
-    'stats' => ['fa-chart-simple', 'Key Numbers', 'index.php?view=content&c=stats'],
-    'clients' => ['fa-handshake', 'Clients & Partners', 'index.php?view=content&c=clients'],
-    'certifications' => ['fa-certificate', 'Certifications', 'index.php?view=content&c=certifications'],
-    'team' => ['fa-people-group', 'Team', 'index.php?view=content&c=team'],
-    'posts' => ['fa-newspaper', 'News & Blog', 'index.php?view=content&c=posts'],
-    'beforeafter' => ['fa-images', 'Before / After', 'index.php?view=content&c=beforeafter'],
     'subscribers' => ['fa-envelope-open-text', 'Newsletter Subscribers', 'index.php?view=subscribers'],
   ],
-  'Settings & Media' => [
-    'rates' => ['fa-calculator', 'Calculator Rates', 'index.php?view=rates'],
+  'Website Content' => [
+    'projects' => ['fa-building', 'Projects', 'index.php?view=projects'],
+    'services' => ['fa-helmet-safety', 'Services', 'index.php?view=content&c=services'],
+    'process' => ['fa-list-ol', 'Process Steps', 'index.php?view=content&c=process'],
+    'stats' => ['fa-chart-simple', 'Key Numbers', 'index.php?view=content&c=stats'],
+    'certifications' => ['fa-certificate', 'Certifications', 'index.php?view=content&c=certifications'],
+    'beforeafter' => ['fa-images', 'Before / After', 'index.php?view=content&c=beforeafter'],
+    'texts' => ['fa-language', 'Website Text', 'index.php?view=texts'],
+  ],
+  'Settings' => [
     'appearance' => ['fa-photo-film', 'Hero & Page Banners', 'index.php?view=appearance'],
-    'company' => ['fa-address-card', 'Company Contact Info', 'index.php?view=company'],
+    'media' => ['fa-folder-open', 'Media Library', 'index.php?view=media'],
+    'rates' => ['fa-calculator', 'Calculator Rates', 'index.php?view=rates'],
+    'company' => ['fa-address-card', 'Company Info', 'index.php?view=company'],
+    'seo' => ['fa-magnifying-glass', 'SEO', 'index.php?view=seo'],
     'account' => ['fa-shield-halved', 'Account & Security', 'index.php?view=account'],
   ],
 ];
@@ -34,14 +34,14 @@ $active = ['project' => 'projects', 'enquiry' => 'enquiries'][$view] ?? ($view =
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0F243A">
+  <meta name="theme-color" content="#112D4E">
   <title><?= e($title) ?> | LTJ Admin</title>
   <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="../css/admin.css?v=20261123c">
+  <link rel="stylesheet" href="../css/admin.css?v=20261208b">
 </head>
 <body class="app">
   <aside class="sidebar" id="sidebar" aria-label="Admin navigation">
@@ -88,7 +88,7 @@ $active = ['project' => 'projects', 'enquiry' => 'enquiries'][$view] ?? ($view =
   </div>
 
   <script src="../js/config.js"></script>
-  <?php if (in_array($view, ['content', 'texts'], true)): ?><script src="../js/data.js"></script><script src="../js/i18n.js"></script><?php endif; ?>
+  <?php if (in_array($view, ['content', 'texts'], true)): ?><script src="../js/data.js?v=20261206x"></script><script src="../js/i18n.js?v=20261206x"></script><?php endif; ?>
   <script>
     // Prefill empty fields with the website defaults from js/config.js
     document.querySelectorAll('[data-default]').forEach(function (el) {

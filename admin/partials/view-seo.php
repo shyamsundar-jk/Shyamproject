@@ -1,7 +1,7 @@
 <?php
 defined('LTJ_ROOT') || exit;
 $seo = setting_get('seo') ?? [];
-$paths = ['home' => '', 'about' => 'about-us', 'services' => 'services', 'projects' => 'projects', 'calculator' => 'cost-calculator', 'contact' => 'contact'];
+$paths = ['home' => '', 'about' => 'about-us', 'services' => 'services', 'projects' => 'projects', 'contact' => 'contact'];
 ?>
 <p class="lead">How each page appears in Google search results. Leave empty to keep the built-in title and description.
   Good titles mention your service and "Trichy" (50–60 characters); descriptions should be 120–160 characters.</p>

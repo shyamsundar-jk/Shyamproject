@@ -7,11 +7,14 @@ DirectoryIndex index.html index.php
   Require all denied
 </FilesMatch>
 RedirectMatch 404 /\.git
-<FilesMatch "\.(sql|md|log|ini)$">
+<Files "artisan">
+  Require all denied
+</Files>
+<FilesMatch "\.(sql|md|log|ini|bat|ps1)$">
   Require all denied
 </FilesMatch>
 
-ErrorDocument 404 404.html
+# 404 page is set per site in Apache (httpd-vhosts.conf: ErrorDocument 404 /404.html)
 
 # ---- Clean URLs ------------------------------------------------------
 <IfModule mod_rewrite.c>
@@ -36,7 +39,6 @@ ErrorDocument 404 404.html
   RewriteRule ^about-us$ about.html [L]
   RewriteRule ^services$ services.html [L]
   RewriteRule ^projects$ projects.html [L]
-  RewriteRule ^cost-calculator$ cost-calculator.html [L]
   RewriteRule ^contact$ contact.html [L]
 </IfModule>
 

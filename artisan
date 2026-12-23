@@ -1,0 +1,110 @@
+#!/usr/bin/env php
+<?php
+/**
+ * LTJ Construction – Laravel-style command line for this project.
+ *
+ *   php artisan serve                     -> http://127.0.0.1:8000 (or the next free port)
+ *   php artisan serve --port=8001         -> http://127.0.0.1:8001
+ *   php artisan serve --host=0.0.0.0      -> reachable from other devices on your network
+ *
+ * This project is plain HTML/JS + PHP (not Laravel). "serve" starts PHP's built-in web
+ * server with backend/dev-router.php, which applies the same rules as the .htaccess files.
+ * The site's database is MySQL from XAMPP; it is started automatically if it is not running.
+ */
+declare(strict_types=1);
+
+const ROOT = __DIR__;
+
+$args = array_slice($argv, 1);
+$command = $args[0] ?? 'list';
+$opts = [];
+foreach (array_slice($args, 1) as $a) {
+    if (preg_match('/^--([a-z-]+)(?:=(.*))?$/', $a, $m)) $opts[$m[1]] = $m[2] ?? true;
+}
+
+function line(string $label, string $text, string $color = '34'): void
+{
+    $tty = function_exists('stream_isatty') && stream_isatty(STDOUT);
+    echo PHP_EOL . '  ' . ($tty ? "\033[{$color};1m{$label}\033[0m " : "{$label} ") . $text . PHP_EOL;
+}
+
+function port_in_use(string $host, int $port): bool
+{
+    $probe = $host === '0.0.0.0' ? '127.0.0.1' : $host;
+    $c = @fsockopen($probe, $port, $errno, $errstr, 0.3);
+    if ($c) { fclose($c); return true; }
+    $s = @stream_socket_server("tcp://{$host}:{$port}", $errno, $errstr);
+    if (!$s) return true;
+    fclose($s);
+    return false;
+}
+
+function env_value(string $key, string $default): string
+{
+    $file = ROOT . '/.env';
+    if (is_file($file) && preg_match('/^' . preg_quote($key, '/') . '=(.*)$/m', (string)file_get_contents($file), $m)) {
+        return trim($m[1], " \t\"'\r");
+    }
+    return $default;
+}
+
+function ensure_mysql(): void
+{
+    $host = env_value('DB_HOST', '127.0.0.1');
+    $port = (int)env_value('DB_PORT', '3306');
+    $c = @fsockopen($host === 'localhost' ? '127.0.0.1' : $host, $port, $e, $es, 0.5);
+    if ($c) { fclose($c); return; }
+
+    $mysqld = 'C:\\xampp\\mysql\\bin\\mysqld.exe';
+    if (PHP_OS_FAMILY === 'Windows' && is_file($mysqld)) {
+        line('INFO', 'MySQL is not running – starting XAMPP MySQL…');
+        pclose(popen('start "" /B /D "C:\\xampp\\mysql" "' . $mysqld . '" --defaults-file="C:\\xampp\\mysql\\bin\\my.ini" --standalone', 'r'));
+        for ($i = 0; $i < 20; $i++) {
+            usleep(500000);
+            $c = @fsockopen('127.0.0.1', $port, $e, $es, 0.5);
+            if ($c) { fclose($c); line('INFO', 'MySQL is running.', '32'); return; }
+        }
+    }
+    line('WARN', "MySQL is not reachable on {$host}:{$port}. Pages load, but enquiries/admin need MySQL (start it in XAMPP).", '33');
+}
+
+switch ($command) {
+    case 'serve':
+        $host = is_string($opts['host'] ?? null) ? $opts['host'] : '127.0.0.1';
+        $port = (int)(is_string($opts['port'] ?? null) ? $opts['port'] : (getenv('SERVER_PORT') ?: 8000));
+        $tries = (int)(is_string($opts['tries'] ?? null) ? $opts['tries'] : 10);
+
+        $start = $port;
+        while (port_in_use($host, $port)) {
+            if ($port - $start >= $tries) {
+                line('ERROR', "Ports {$start}–{$port} are all in use. Try: php artisan serve --port=8080", '31');
+                exit(1);
+            }
+            line('WARN', "Port {$port} is already in use, trying " . ($port + 1) . '…', '33');
+            $port++;
+        }
+
+        ensure_mysql();
+        $shown = $host === '0.0.0.0' ? '127.0.0.1' : $host;
+        line('INFO', "Server running on [http://{$shown}:{$port}].");
+        echo PHP_EOL . "  Admin: http://{$shown}:{$port}/admin/" . PHP_EOL;
+        echo PHP_EOL . '  Press Ctrl+C to stop the server' . PHP_EOL . PHP_EOL;
+
+        passthru(escapeshellarg(PHP_BINARY) . " -S {$host}:{$port} -t " . escapeshellarg(ROOT) . ' '
+            . escapeshellarg(ROOT . DIRECTORY_SEPARATOR . 'backend' . DIRECTORY_SEPARATOR . 'dev-router.php'), $code);
+        exit($code);
+
+    case 'list':
+    case '--help':
+    case '-h':
+        echo "LTJ Construction" . PHP_EOL . PHP_EOL
+           . "Usage:" . PHP_EOL
+           . "  php artisan serve [--host=127.0.0.1] [--port=8000] [--tries=10]" . PHP_EOL . PHP_EOL
+           . "Available commands:" . PHP_EOL
+           . "  serve   Serve the website on the PHP development server" . PHP_EOL;
+        exit(0);
+
+    default:
+        line('ERROR', "Command \"{$command}\" is not defined. Run: php artisan list", '31');
+        exit(1);
+}

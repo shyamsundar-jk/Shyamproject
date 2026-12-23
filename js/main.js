@@ -73,7 +73,6 @@
   const NAV = [
     ["./", "nav.home", "home"], ["about-us", "nav.about", "about"],
     ["services", "nav.services", "services"], ["projects", "nav.projects", "projects"],
-    ["cost-calculator", "nav.calculator", "calculator"],
     ["contact", "nav.contact", "contact"]
   ];
 
@@ -106,7 +105,7 @@
               <aside class="mega-cta">
                 <p class="mega-kicker" data-i18n="mega.kicker"></p>
                 <p class="mega-title" data-i18n="mega.title"></p>
-                <a class="btn btn-gold btn-sm" href="cost-calculator"><i class="fa-solid fa-calculator" aria-hidden="true"></i> <span data-i18n="nav.calculator"></span></a>
+                <a class="btn btn-gold btn-sm" href="contact#enquiry"><i class="fa-solid fa-file-signature" aria-hidden="true"></i> <span data-i18n="btn.quote"></span></a>
                 <a class="link-arrow" href="services"><span data-i18n="btn.allServices"></span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
               </aside>
             </div>
@@ -133,7 +132,7 @@
             <button type="button" data-lang="ta" aria-pressed="false" lang="ta">தமிழ்</button>
           </div>
           <button type="button" class="icon-btn theme-toggle" data-i18n-aria="nav.theme"><i class="fa-solid fa-moon" aria-hidden="true"></i><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
-          <a class="icon-btn admin-link" href="admin/" data-i18n-aria="nav.admin"><i class="fa-solid fa-user-lock" aria-hidden="true"></i></a>
+          <a class="icon-btn admin-link" href="admin/" data-i18n-aria="nav.admin" title="Admin"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></a>
           <a class="btn btn-gold btn-sm header-quote" href="contact#enquiry" data-magnetic><span data-i18n="btn.quote"></span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
           <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" data-i18n-aria="nav.menu">
             <span></span><span></span><span></span>
@@ -345,8 +344,8 @@
       if (d.rates) CFG.rates = Object.assign(CFG.rates, d.rates);
       if (Array.isArray(d.projects) && d.projects.length) window.LTJ_PROJECTS = d.projects;
       // CMS collections replace the built-in content from js/data.js
-      const MAP = { services: "LTJ_SERVICES", process: "LTJ_PROCESS", testimonials: "LTJ_TESTIMONIALS", stats: "LTJ_STATS",
-        clients: "LTJ_CLIENTS", certifications: "LTJ_CERTS", team: "LTJ_TEAM", posts: "LTJ_POSTS", beforeafter: "LTJ_BEFOREAFTER" };
+      const MAP = { services: "LTJ_SERVICES", process: "LTJ_PROCESS", stats: "LTJ_STATS",
+        certifications: "LTJ_CERTS", beforeafter: "LTJ_BEFOREAFTER" };
       Object.keys(MAP).forEach((k) => { if (d.content && Array.isArray(d.content[k]) && d.content[k].length) window[MAP[k]] = d.content[k]; });
       // Admin text overrides (Admin > Text)
       if (d.i18n) ["en", "ta"].forEach((l) => Object.assign(window.LTJ_I18N[l], d.i18n[l] || {}));
@@ -382,7 +381,7 @@
 
   /** Page banner image + SEO title/description set in Admin. */
   function applyPageSettings() {
-    const page = { home: "home", about: "about", services: "services", projects: "projects", calculator: "calculator", contact: "contact" }[document.body.dataset.page];
+    const page = { home: "home", about: "about", services: "services", projects: "projects", contact: "contact" }[document.body.dataset.page];
     if (!page) return;
     const img = (LTJ.pageImages || {})[page];
     if (img && /^(https:\/\/|uploads\/)/.test(img)) {
@@ -410,12 +409,117 @@
       .map((s) => `<li><a href="services#${LTJ.esc(s.id)}" data-svc-title="${LTJ.esc(s.id)}">${LTJ.esc(LTJ.tx(s.title))}</a></li>`).join("");
   }
 
+  /* ---------- 3D Perspective Coverflow & Video Lightbox ---------- */
+  function initCoverflow3D() {
+    const stage = LTJ.$("#cfStage");
+    const cards = LTJ.$$("#cfStage .cf-card");
+    const prevBtn = LTJ.$("#cfPrev");
+    const nextBtn = LTJ.$("#cfNext");
+    const dots = LTJ.$$("#cfDots button");
+    const modal = LTJ.$("#videoModal3d");
+    const player = LTJ.$("#vm3dPlayer");
+    const closeBtn = LTJ.$("#vm3dClose");
+
+    if (stage && cards.length) {
+      let current = 2; // Default center: Exterior 3D Elevation
+      const total = cards.length;
+      let timer = null;
+
+      function updatePositions() {
+        cards.forEach((card, i) => {
+          let diff = (i - current + total) % total;
+          if (diff > total / 2) diff -= total;
+          card.dataset.pos = String(diff);
+          card.classList.toggle("is-active", diff === 0);
+        });
+        dots.forEach((d, i) => d.classList.toggle("is-active", i === current));
+      }
+
+      function goTo(idx) {
+        current = (idx + total) % total;
+        updatePositions();
+      }
+
+      function startAuto() {
+        stopAuto();
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          timer = setInterval(() => goTo(current + 1), 4500);
+        }
+      }
+      function stopAuto() {
+        if (timer) { clearInterval(timer); timer = null; }
+      }
+
+      if (prevBtn) prevBtn.addEventListener("click", () => { goTo(current - 1); startAuto(); });
+      if (nextBtn) nextBtn.addEventListener("click", () => { goTo(current + 1); startAuto(); });
+
+      dots.forEach((d, i) => {
+        d.addEventListener("click", () => { goTo(i); startAuto(); });
+      });
+
+      cards.forEach((card, i) => {
+        card.addEventListener("click", (e) => {
+          if (e.target.closest("[data-open-3d-video]")) return;
+          if (i !== current) {
+            goTo(i);
+            startAuto();
+          }
+        });
+      });
+
+      // Touch swipe support on mobile
+      let touchX = 0;
+      stage.addEventListener("touchstart", (e) => { touchX = e.changedTouches[0].clientX; stopAuto(); }, { passive: true });
+      stage.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - touchX;
+        if (Math.abs(dx) > 40) goTo(current + (dx < 0 ? 1 : -1));
+        startAuto();
+      }, { passive: true });
+
+      stage.addEventListener("mouseenter", stopAuto);
+      stage.addEventListener("mouseleave", startAuto);
+
+      updatePositions();
+      startAuto();
+    }
+
+    // 3D Video Lightbox Modal
+    if (modal && player) {
+      const openModal = () => {
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        const p = player.play();
+        if (p && p.catch) p.catch(() => {});
+      };
+      const closeModal = () => {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        player.pause();
+      };
+
+      LTJ.$$("[data-open-3d-video]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openModal();
+        });
+      });
+      if (closeBtn) closeBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+      });
+    }
+  }
+
   /* ---------- Init ---------- */
   document.addEventListener("DOMContentLoaded", () => {
     renderHeader();
     renderFooter();
     renderFloating();
     initHeroVideo();
+    initCoverflow3D();
     bindCompany(document);
     LTJ.setLang(LTJ.lang);
     LTJ.observeReveal(document);

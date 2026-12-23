@@ -192,15 +192,8 @@
       a: { en: "Payments are linked to clearly defined construction stages listed in the agreement.", ta: "ஒப்பந்தத்தில் குறிப்பிடப்பட்ட கட்டுமான நிலைகளுடன் இணைந்தே கட்டணங்கள் செலுத்தப்படும்." } }
   ];
 
-  /* ---------------- Testimonials ----------------
-     Only genuine customer reviews belong here. Add them in Admin → Content →
-     Testimonials (with the customer's permission). Empty = honest placeholder. */
-  window.LTJ_TESTIMONIALS = [];
   // Filled only from Admin (real data). Sections that use them stay hidden while empty.
   window.LTJ_STATS = [];        // {value, suffix, label:{en,ta}}
-  window.LTJ_CLIENTS = [];      // {name, logo, url}
   window.LTJ_CERTS = [];        // {name:{en,ta}, issuer, image}
-  window.LTJ_TEAM = [];         // {name, role:{en,ta}, photo, bio:{en,ta}}
-  window.LTJ_POSTS = [];        // {title:{en,ta}, date, img, excerpt:{en,ta}, url}
   window.LTJ_BEFOREAFTER = [];  // {title:{en,ta}, before, after}
 })();

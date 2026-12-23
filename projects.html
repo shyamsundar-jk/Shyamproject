@@ -6,7 +6,7 @@
   <title>Construction Projects in Trichy | Portfolio | LTJ Construction</title>
   <meta name="description" content="Explore residential, commercial, villa and renovation construction projects by LTJ Construction in Trichy, Tamil Nadu.">
   <link rel="canonical" href="https://www.ltjconstruction.com/projects">
-  <meta name="theme-color" content="#0F243A">
+  <meta name="theme-color" content="#181B20">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="LTJ Construction">
   <meta property="og:title" content="Construction Projects in Trichy | Portfolio | LTJ Construction">
@@ -19,35 +19,21 @@
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <script>(function(){var t=null;try{t=localStorage.getItem("ltj-theme")}catch(e){}if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})();</script>
-  <link rel="stylesheet" href="css/style.css?v=20261123o">
-  <link rel="stylesheet" href="css/theme.css?v=20261123o">
+  <link rel="stylesheet" href="css/style.css?v=20261211b">
+  <link rel="stylesheet" href="css/theme.css?v=20261211b">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
-  <script src="js/config.js?v=20261123o" defer></script>
-  <script src="js/data.js?v=20261123o" defer></script>
-  <script src="js/i18n.js?v=20261123o" defer></script>
-  <script src="js/main.js?v=20261123o" defer></script>
-  <script src="js/components.js?v=20261123o" defer></script>
-  <script src="js/motion.js?v=20261123o" defer></script>
+  <script src="js/config.js?v=20261211b" defer></script>
+  <script src="js/data.js?v=20261211b" defer></script>
+  <script src="js/i18n.js?v=20261211b" defer></script>
+  <script src="js/main.js?v=20261211b" defer></script>
+  <script src="js/components.js?v=20261211b" defer></script>
+  <script src="js/motion.js?v=20261211b" defer></script>
 </head>
 <body data-page="projects">
-  <div class="preloader" id="preloader" role="status" aria-live="polite">
-    <div class="pl-inner">
-      <svg class="pl-crane" viewBox="0 0 120 120" aria-hidden="true">
-        <path class="pl-mast" d="M30 110V18M22 110h16M30 18h72M30 30l12-12M30 42l24-24M30 54l36-36" />
-        <path class="pl-cable" d="M88 18v40" />
-        <rect class="pl-load" x="80" y="58" width="16" height="12" rx="1" />
-        <path class="pl-ground" d="M8 110h104" />
-      </svg>
-      <p class="pl-name">LTJ <span>Construction</span></p>
-      <span class="pl-bar"><i></i></span>
-      <span class="sr-only" data-i18n="preload">Loading LTJ Construction</span>
-    </div>
-  </div>
   <header id="site-header"></header>
 
   <main id="main">
@@ -73,6 +59,10 @@
         </div>
         <p class="note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span data-i18n="projects.sampleNote"></span></p>
         <div class="grid grid-3" id="project-grid" data-render="projects" data-filter="all" aria-live="polite"></div>
+        <div class="ba-block" data-needs="beforeafter" hidden>
+          <h3 class="h-small" data-i18n="ba.title">Before &amp; after</h3>
+          <div class="ba-grid" data-render="beforeafter"></div>
+        </div>
       </div>
     </section>
   </main>

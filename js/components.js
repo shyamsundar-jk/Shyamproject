@@ -63,7 +63,7 @@
           <div class="card-body">
             <p class="meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> ${esc(tx(p.location))} · ${esc(tx(p.type))}</p>
             <h3>${esc(tx(p.name))}</h3>
-            <p class="meta">${esc(p.area)} · ${esc(p.floors)} ${esc(t("proj.floors"))}</p>
+            <p class="meta">${esc(p.area)} · ${esc(p.floors)} ${esc(t("proj.floors"))}${p.year ? ` · ${esc(p.year)}` : ""}</p>
             <span class="link-arrow">${esc(t("btn.viewDetails"))} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
           </div>
         </button>
@@ -181,38 +181,6 @@
       </li>`).join("");
   }
 
-  /* ---------- Testimonials (only genuine ones added in Admin → Content) ---------- */
-  const stars = (n) => {
-    const r = Math.max(0, Math.min(5, parseInt(n, 10) || 0));
-    if (!r) return "";
-    return `<p class="stars" role="img" aria-label="${r} / 5">${"<i class=\"fa-solid fa-star\" aria-hidden=\"true\"></i>".repeat(r)}${"<i class=\"fa-regular fa-star\" aria-hidden=\"true\"></i>".repeat(5 - r)}</p>`;
-  };
-  function testimonials(el) {
-    const list = (window.LTJ_TESTIMONIALS || []).filter((x) => x && x.text);
-    if (!list.length) {
-      el.innerHTML = `<div class="card testi-empty reveal"><div class="card-body">
-        <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
-        <p>${esc(t("testi.empty"))}</p>
-        <a class="btn btn-outline btn-sm" href="contact#enquiry">${esc(t("testi.share"))}</a></div></div>`;
-      return;
-    }
-    const slide = (x) => `
-      <figure class="card testimonial ${el.dataset.carousel ? "swiper-slide" : "reveal"}"><div class="card-body">
-        <i class="fa-solid fa-quote-left quote-mark" aria-hidden="true"></i>
-        ${stars(x.rating)}
-        <blockquote>${esc(tx(x.text))}</blockquote>
-        <figcaption><span class="avatar" aria-hidden="true">${esc((x.name || "?").trim().charAt(0).toUpperCase())}</span>
-          <span><strong>${esc(x.name || "")}</strong>${x.place ? `<small>${esc(tx(x.place))}</small>` : ""}</span></figcaption>
-      </div></figure>`;
-    if (!el.dataset.carousel) { el.innerHTML = list.map(slide).join(""); return; }
-    el.innerHTML = `<div class="swiper testi-swiper"><div class="swiper-wrapper">${list.map(slide).join("")}</div>
-      <div class="swiper-controls">
-        <button type="button" class="swiper-btn prev" aria-label="${esc(t("btn.prev"))}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></button>
-        <div class="swiper-pagination"></div>
-        <button type="button" class="swiper-btn next" aria-label="${esc(t("btn.next"))}"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
-      </div></div>`;
-  }
-
   /* ---------- Admin-managed extras (all hidden while empty – no invented content) ---------- */
   const safeUrl = (u) => (/^(https:\/\/|uploads\/)/.test(String(u || "")) ? String(u) : "");
   const linkUrl = (u) => (/^https?:\/\//.test(String(u || "")) ? String(u) : "");
@@ -231,48 +199,10 @@
       <div class="stat-item">${statCount(s)}<span>${esc(tx(s.label))}</span></div>`).join("");
   }
 
-  // Client / partner logo marquee (list duplicated so the loop is seamless)
-  function clients(el) {
-    const list = window.LTJ_CLIENTS || [];
-    const item = (c, dup) => {
-      const inner = safeUrl(c.logo) ? `<img src="${esc(safeUrl(c.logo))}" alt="${dup ? "" : esc(c.name)}" loading="lazy" decoding="async">` : `<span>${esc(c.name)}</span>`;
-      const url = linkUrl(c.url);
-      return `<li${dup ? ' aria-hidden="true"' : ""}>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener"${dup ? ' tabindex="-1"' : ""}>${inner}</a>` : inner}</li>`;
-    };
-    el.innerHTML = `<ul class="marquee-track">${list.map((c) => item(c)).join("")}${list.map((c) => item(c, true)).join("")}</ul>`;
-  }
-
   function certs(el) {
     el.innerHTML = (window.LTJ_CERTS || []).map((c) => `
       <li class="cert">${safeUrl(c.image) ? `<img src="${esc(safeUrl(c.image))}" alt="" loading="lazy">` : `<i class="fa-solid fa-certificate" aria-hidden="true"></i>`}
         <span><strong>${esc(tx(c.name))}</strong>${c.issuer ? `<small>${esc(c.issuer)}</small>` : ""}</span></li>`).join("");
-  }
-
-  function team(el) {
-    el.innerHTML = (window.LTJ_TEAM || []).map((m) => `
-      <article class="team-card reveal" tabindex="0">
-        <div class="team-photo">${safeUrl(m.photo) ? `<img src="${esc(safeUrl(m.photo))}" alt="${esc(m.name)}" loading="lazy" decoding="async">` : `<span class="team-initial" aria-hidden="true">${esc((m.name || "?").charAt(0))}</span>`}
-          ${m.bio && tx(m.bio) ? `<div class="team-overlay"><p>${esc(tx(m.bio))}</p></div>` : ""}</div>
-        <h3>${esc(m.name)}</h3><p class="team-role">${esc(tx(m.role))}</p>
-      </article>`).join("");
-  }
-
-  function posts(el) {
-    const list = (window.LTJ_POSTS || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 3);
-    const fmt = (d) => { const x = new Date(d); return isNaN(x) ? esc(d) : x.toLocaleDateString(LTJ.lang === "ta" ? "ta-IN" : "en-IN", { day: "numeric", month: "short", year: "numeric" }); };
-    el.innerHTML = list.map((p) => {
-      const url = linkUrl(p.url);
-      return `
-      <article class="card post-card reveal">
-        ${media(safeUrl(p.img) || window.LTJ_IMG.plans, tx(p.title), false)}
-        <div class="card-body">
-          <p class="meta"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="${esc(p.date)}">${fmt(p.date)}</time></p>
-          <h3>${esc(tx(p.title))}</h3>
-          <p>${esc(tx(p.excerpt))}</p>
-          ${url ? `<a class="link-arrow" href="${esc(url)}" target="_blank" rel="noopener">${esc(t("btn.readMore"))} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>` : ""}
-        </div>
-      </article>`;
-    }).join("");
   }
 
   // Before / after drag slider (range input = keyboard + touch accessible)
@@ -308,12 +238,11 @@
   }
 
   const RENDERERS = { "service-cards": serviceCards, "service-details": serviceDetails, "projects": projectGrid,
-    "process": processTimeline, "testimonials": testimonials, "stats-float": statsFloat, "stats": stats,
-    "clients": clients, "certs": certs, "team": team, "posts": posts, "beforeafter": beforeAfter, "services-bento": servicesBento };
+    "process": processTimeline, "stats-float": statsFloat, "stats": stats,
+    "certs": certs, "beforeafter": beforeAfter, "services-bento": servicesBento };
 
   // data-needs="stats clients" → element shown only when ALL those admin lists have items
-  const NEEDS = { stats: "LTJ_STATS", clients: "LTJ_CLIENTS", certs: "LTJ_CERTS", team: "LTJ_TEAM",
-    posts: "LTJ_POSTS", beforeafter: "LTJ_BEFOREAFTER", testimonials: "LTJ_TESTIMONIALS" };
+  const NEEDS = { stats: "LTJ_STATS", certs: "LTJ_CERTS", beforeafter: "LTJ_BEFOREAFTER" };
   function applyNeeds() {
     $$("[data-needs]").forEach((el) => {
       el.hidden = !el.dataset.needs.split(/\s+/).every((k) => (window[NEEDS[k]] || []).length > 0);

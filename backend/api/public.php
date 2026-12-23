@@ -30,7 +30,7 @@ try {
             $out['projects'][] = [
                 'id' => (int)$p['id'], 'sample' => false,
                 'status' => $p['status'], 'category' => $p['category'],
-                'floors' => (int)$p['floors'], 'area' => (string)$p['area'],
+                'floors' => (int)$p['floors'], 'area' => (string)$p['area'], 'year' => $p['year'] ? (int)$p['year'] : null,
                 'name' => ['en' => $p['name_en'], 'ta' => $p['name_ta'] ?: $p['name_en']],
                 'location' => ['en' => $p['location_en'], 'ta' => $p['location_ta'] ?: $p['location_en']],
                 'type' => ['en' => $p['type_en'], 'ta' => $p['type_ta'] ?: $p['type_en']],

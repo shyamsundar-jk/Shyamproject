@@ -2,7 +2,7 @@
 defined('LTJ_ROOT') || exit;
 $id = (int)($_GET['id'] ?? 0);
 $p = ['id' => 0, 'name_en' => '', 'name_ta' => '', 'location_en' => 'Trichy', 'location_ta' => 'திருச்சி', 'type_en' => '', 'type_ta' => '',
-      'category' => 'residential', 'status' => 'ongoing', 'area' => '', 'floors' => 1, 'desc_en' => '', 'desc_ta' => '', 'published' => 1, 'sort_order' => 0];
+      'category' => 'residential', 'status' => 'ongoing', 'area' => '', 'floors' => 1, 'year' => null, 'desc_en' => '', 'desc_ta' => '', 'published' => 1, 'sort_order' => 0];
 $images = [];
 if ($id) {
     $st = $pdo->prepare('SELECT * FROM ltj_projects WHERE id = ?');
@@ -33,6 +33,7 @@ if ($error && ($_POST['action'] ?? '') === 'project_save') $p = array_merge($p, 
       <select name="status"><?php foreach (['ongoing', 'completed'] as $s): ?><option value="<?= $s ?>" <?= $p['status'] === $s ? 'selected' : '' ?>><?= ucfirst($s) ?></option><?php endforeach; ?></select></label>
     <label>Building area<input name="area" maxlength="40" placeholder="e.g. 2,400 sq.ft" value="<?= e($p['area']) ?>"></label>
     <label>Number of floors<input name="floors" type="number" min="1" max="99" value="<?= (int)$p['floors'] ?>"></label>
+    <label>Completion year<input name="year" type="number" min="1980" max="2100" placeholder="e.g. 2025" value="<?= e((string)($p['year'] ?? '')) ?>"><small>Shown on Finished Projects. Leave empty if not completed.</small></label>
     <label class="full">Description (English)<textarea name="desc_en" rows="4" maxlength="3000"><?= e($p['desc_en']) ?></textarea></label>
     <label class="full">Description (தமிழ்)<textarea name="desc_ta" rows="4" maxlength="4000" lang="ta"><?= e($p['desc_ta']) ?></textarea></label>
     <label>Display order<input name="sort_order" type="number" value="<?= (int)$p['sort_order'] ?>"><small>Lower numbers appear first.</small></label>

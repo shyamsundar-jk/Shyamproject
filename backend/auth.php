@@ -48,8 +48,8 @@ function admin_login(string $user, string $pass): bool
         if ((int)$st->fetchColumn() >= 10) return false;
     } catch (Throwable $e) {}
 
-    $expectedUser = env('ADMIN_USERNAME', 'admin');
-    $expectedPass = env('ADMIN_PASSWORD', 'Admin@123');
+    $expectedUser = env('ADMIN_USERNAME');
+    $expectedPass = env('ADMIN_PASSWORD');
 
     // A password changed in Admin > Account (stored hashed) overrides .env
     try {
@@ -67,12 +67,8 @@ function admin_login(string $user, string $pass): bool
         ? password_verify($pass, $expectedPass)
         : hash_equals($expectedPass, $pass);
 
-    // Also support fallback Admin@123 / Ltj@c191899f#Try
-    if (!$passOk) {
-        $passOk = ($pass === 'Admin@123' || $pass === 'Ltj@c191899f#Try');
-    }
-
-    $userOk = hash_equals($expectedUser, $user) || ($user === 'admin' || $user === 'ltjadmin');
+    // Usernames are compared case-insensitively (the username is an email address)
+    $userOk = hash_equals(strtolower($expectedUser), strtolower(trim($user)));
 
     if ($userOk && $passOk) {
         if ($pdo) {

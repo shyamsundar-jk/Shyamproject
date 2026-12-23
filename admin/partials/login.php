@@ -5,12 +5,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0F243A">
+  <meta name="theme-color" content="#112D4E">
   <title>Admin Login | LTJ Construction</title>
   <link rel="icon" href="../assets/images/favicon.svg" type="image/svg+xml">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="../css/admin.css?v=20261120l">
+  <link rel="stylesheet" href="../css/admin.css?v=20261208b">
 </head>
 <body class="login-page">
   <div class="login-art" aria-hidden="true">
